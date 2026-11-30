@@ -328,8 +328,7 @@ nav {
   border-top: 1px solid var(--border);
   padding-top: 28px;
 }
-
-.hero-meta div {
+  .hero-meta div {
   color: var(--muted);
   font-size: 13px;
 }
@@ -658,279 +657,334 @@ nav {
 
 footer {
   border-top: 1px solid var(--border);
-  padding: 30px 0;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.footer-links {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.footer-links a:hover {
-  color: white;
-}
-
-.fade-in {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity .7s ease, transform .7s ease;
-}
-
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media(max-width: 900px) {
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .ventures-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .approach-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media(max-width: 650px) {
-  section {
-    padding: 75px 0;
-  }
-
-  .nav-inner {
-    min-height: 68px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav-links {
-    position: absolute;
-    top: 68px;
-    left: 0;
-    width: 100%;
-    background: #0b1220;
-    padding: 25px 5%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-    display: none;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
-
-  .nav-links .btn {
-    width: 100%;
-  }
-
-  .hero {
-    min-height: auto;
-    padding-top: 150px;
-    padding-bottom: 70px;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.8rem, 13vw, 4.5rem);
-    letter-spacing: -2px;
-  }
-
-  .hero-meta {
-    gap: 22px;
-    margin-top: 50px;
-  }
-
-  .services-grid,
-  .portfolio-grid,
-  .ventures-grid,
-  .approach-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-card {
-    padding: 25px;
-  }
-
-  .project-card h3 {
-    font-size: 24px;
-  }
-
-  .contact-box {
-    padding: 28px 20px;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<nav>
-  <div class="container nav-inner">
-    <a href="#home" class="logo">ERIC <span>MUTUKU.</span></a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#services">What I Do</a></li>
-      <li><a href="#approach">My Approach</a></li>
-      <li><a href="#work">Selected Work</a></li>
-      <li><a href="#ventures">Ventures</a></li>
-      <li><a href="#contact" class="btn btn-outline">Let's Connect ↗</a></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="container hero-content fade-in">
-
-    <div class="hero-tag">
-      <span>●</span>
-      Digital Marketer in Nairobi, Kenya · Marketing Systems · AI
-    </div>
-
-    <h1>
-      Building brands,<br>
-      growth systems &<br>
-      <span>intelligent solutions.</span>
-    </h1>
-
-    <p class="hero-description">
-      I'm Eric Mutuku, a digital marketing strategist in Nairobi, Kenya.
-      I work at the intersection of marketing strategy, digital visibility
-      and AI—helping businesses turn attention into trust, opportunities
-      and meaningful growth.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="#work" class="btn btn-primary">Explore My Work ↗</a>
-      <a href="#contact" class="btn btn-outline">Let's Discuss Your Growth</a>
-    </div>
-
-    <div class="hero-meta">
-      <div>
-        <strong>Marketing Strategy</strong>
-        Growth & positioning
-      </div>
-      <div>
-        <strong>Digital Visibility</strong>
-        Content & SEO
-      </div>
-      <div>
-        <strong>Intelligent Systems</strong>
-        AI & automation
-      </div>
-      <div>
-        <strong>Based in Nairobi, Kenya 🇰🇪</strong>
-        Working with ambitious businesses
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <div class="section-label">01 / About</div>
-
-    <div class="about-grid">
-      <div class="fade-in">
-        <h2 class="section-heading">
-          Marketing is more than visibility.<br>
-          <span class="blue">It's a growth system.</span>
-        </h2>
-
-        <!--
-          ADD YOUR PHOTO HERE (builds trust and helps Google understand who you are).
-          1. Upload a photo named eric-mutuku.jpg to the same folder as index.html
-          2. Remove the comment markers around the line below
-          <img src="/eric-mutuku.jpg" alt="Eric Mutuku, digital marketing strategist in Nairobi, Kenya" width="360" height="450" loading="lazy" style="border-radius:16px;margin-bottom:28px;max-width:100%;height:auto;">
-        -->
-
-        <div class="about-text">
-          <p>
-            I'm Eric Mutuku, a digital growth strategist, marketer and
-            entrepreneur based in Nairobi, Kenya, focused on helping brands build stronger digital
-            foundations and create smarter ways to attract and engage customers.
           </p>
-
-          <p>
-            My work combines brand positioning, content strategy, digital
-            marketing, search visibility and emerging AI technologies.
-            I believe businesses shouldn't just be visible online—they
-            should be positioned to turn that visibility into real
-            opportunities.
-          </p>
-
-          <p>
-            Alongside client work, I'm building businesses and exploring
-            how intelligent technology can help marketers and businesses
-            operate with greater clarity, efficiency and leverage.
-          </p>
+        <div class="service-tags">
+          <span class="tag">Lead Generation</span>
+          <span class="tag">Funnels</span>
+          <span class="tag">Conversion</span>
         </div>
       </div>
 
-      <div class="about-box fade-in">
-        <h3>Areas of Focus</h3>
-
-        <ul>
-          <li>↗ Strategic brand positioning</li>
-          <li>↗ Digital marketing & growth</li>
-          <li>↗ Content strategy & execution</li>
-          <li>↗ SEO & search visibility</li>
-          <li>↗ AI marketing & automation</li>
-          <li>↗ Customer acquisition systems</li>
-        </ul>
+      <div class="service-card fade-in">
+        <div class="service-number">06 / EXECUTION</div>
+        <h3>Digital Growth Execution</h3>
+        <p>
+          Bringing strategy into reality through hands-on marketing,
+          campaign development, content production and implementation.
+        </p>
+        <div class="service-tags">
+          <span class="tag">Campaigns</span>
+          <span class="tag">Implementation</span>
+          <span class="tag">Execution</span>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section id="services">
+<!-- PORTFOLIO -->
+<section class="portfolio" id="work">
   <div class="container">
-    <div class="section-label">02 / What I Do</div>
+
+    <div class="portfolio-header fade-in">
+      <div class="section-label">03 / Selected Work & Experience</div>
+
+      <h2 class="section-heading">
+        Ideas put into<br>
+        <span class="blue">execution.</span>
+      </h2>
+
+      <p class="section-intro">
+        A selection of brands and businesses I've been involved in
+        supporting through digital marketing, content, branding,
+        visibility and creative execution.
+      </p>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <article class="project-card fade-in">
+        <div class="project-top">
+          <span class="project-category">Beauty / Skincare</span>
+          <span class="project-index">01</span>
+        </div>
+        <h3>Glowgetter</h3>
+        <p>
+          Building a skincare and aesthetics brand's digital presence from the ground up.
+          Starting with no established audience, the work involved content strategy,
+          creative execution, treatment education, promotional campaigns and social media
+          growth—laying the foundation for brand visibility, audience development,
+          customer trust and digital customer acquisition.
+        </p>
+        <div class="project-tags">
+          <span>Content Strategy</span>
+          <span>Social Media</span>
+          <span>Creative Marketing</span>
+          <span>Beauty</span>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <div class="project-top">
+          <span class="project-category">Automotive / Retail</span>
+          <span class="project-index">02</span>
+        </div>
+        <h3>Top 10 Tyres</h3>
+        <p>
+          Transforming an existing social media presence into a recognizable,
+          customer-focused automotive brand. The work focused on strategic brand
+          positioning, visual consistency, advertising direction, product campaigns
+          and content execution—helping strengthen brand recognition across Nairobi
+          and connect digital marketing with real customer acquisition.
+        </p>
+        <div class="project-tags">
+          <span>Campaigns</span>
+          <span>Product Marketing</span>
+          <span>Content</span>
+          <span>Automotive</span>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <div class="project-top">
+          <span class="project-category">Fashion / Retail</span>
+          <span class="project-index">03</span>
+        </div>
+        <h3>Kanzu Hub</h3>
+        <p>
+          Digital marketing and brand positioning for an established fashion retailer with a focus on long-term brand relevance, consistent visibility and protecting its market presence. The strategy centred on keeping Kanzu Hub recognizable beyond short-term trends and promotional campaigns through strategic content, advertising direction, brand consistency and sustained audience engagement—building a brand people continue to remember, not just one that trends temporarily.
+        </p>
+        <div class="project-tags">
+          <span>Retail Marketing</span>
+          <span>Content Creation</span>
+          <span>Social Media</span>
+          <span>Campaigns</span>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <div class="project-top">
+          <span class="project-category">Property / Business</span>
+          <span class="project-index">04</span>
+        </div>
+        <h3>Beyond Homes & Offices</h3>
+        <p>
+          Supporting a property and commercial spaces business in strengthening its digital presence and attracting potential clients. The work focused on improving content consistency, digital visibility, Meta advertising direction, website SEO and customer acquisition—turning an existing online presence into a more active and strategically aligned pathway for business enquiries.
+        </p>
+        <div class="project-tags">
+          <span>Digital Marketing</span>
+          <span>Brand Communication</span>
+          <span>Content</span>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <div class="project-top">
+          <span class="project-category">Retail / Commercial</span>
+          <span class="project-index">05</span>
+        </div>
+        <h3>Beyond Mall — Kamakis</h3>
+        <p>
+          Supporting the launch and growth positioning of a new commercial mall in Kamakis, focused on building local awareness, attracting prospective tenants and positioning the mall as a suitable destination for businesses. The work involved website SEO and management, digital content strategy, Google and Meta advertising, and developing a digital pathway for prospective tenants to book site visits—using strategic marketing to increase visibility, generate enquiries and support commercial space leasing.
+        </p>
+        <div class="project-tags">
+          <span>Digital Visibility</span>
+          <span>Retail Marketing</span>
+          <span>Content</span>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <div class="project-top">
+          <span class="project-category">Beauty / Aesthetics</span>
+          <span class="project-index">06</span>
+        </div>
+        <h3>Ageless Skin Aesthetic</h3>
+        <p>
+          Strategic digital marketing and brand development for an aesthetics and skincare business focused on reaching the right audience, strengthening brand positioning and building long-term customer relationships. The work involved treatment-focused educational content, Meta advertising, Google Business Profile setup, consistent brand colours and visual identity, and marketing communication designed to help audiences understand treatments, their benefits and why they may be suitable for them.
+        </p>
+        <div class="project-tags">
+          <span>Skincare</span>
+          <span>Content Marketing</span>
+          <span>Brand Communication</span>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <div class="project-top">
+          <span class="project-category">Skincare / Brand</span>
+          <span class="project-index">07</span>
+        </div>
+        <h3>BSKINSMART</h3>
+        <p>
+          Brand positioning and digital marketing for a skincare brand focused on becoming a trusted skin education platform. The strategy centred on educating audiences to understand their skin before seeking treatments, building authority through educational content, masterclasses and live sessions, and using Meta advertising to reach mentors, salons, therapists and relevant skincare audiences—positioning the brand as a trusted source of skin knowledge rather than simply a skincare seller.
+        </p>
+        <div class="project-tags">
+          <span>Branding</span>
+          <span>Skincare</span>
+          <span>Digital Marketing</span>
+          <span>Creative</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!--
+      ADD CLIENT PROOF HERE (strong trust signal for Google and buyers).
+      When a client gives you a short quote or a real result, remove the comment markers
+      and replace the text with theirs. Only use real quotes and real numbers.
+
+      <article class="project-card fade-in" style="margin-top:20px;">
+        <div class="project-top">
+          <span class="project-category">Client Feedback</span>
+        </div>
+        <p style="font-size:17px;max-width:none;">"PASTE A REAL CLIENT QUOTE HERE."</p>
+        <div class="project-tags"><span>CLIENT NAME, BUSINESS</span></div>
+      </article>
+    -->
+
+  </div>
+</section>
+
+<!-- WHO I HELP -->
+<section class="portfolio" id="who-i-help">
+    <div class="container">
+
+        <div class="portfolio-header fade-in">
+            <div class="section-label">04 / Who I Help</div>
+
+            <h2 class="section-heading">
+                Growth starts with<br>
+                <span class="blue">the right strategy.</span>
+            </h2>
+
+            <p class="section-intro">
+                I work with ambitious businesses and founders who want to move
+                beyond random marketing and build a more strategic approach
+                to visibility, customer acquisition and sustainable growth.
+            </p>
+        </div>
+
+        <div class="portfolio-grid">
+
+            <article class="project-card fade-in">
+                <div class="project-top">
+                    <span class="project-category">Established Businesses</span>
+                    <span class="project-index">01</span>
+                </div>
+
+                <h3>Businesses ready to grow.</h3>
+
+                <p>
+                    For established businesses looking to strengthen their brand,
+                    improve digital visibility, attract more qualified customers
+                    and build consistent marketing systems.
+                </p>
+
+                <div class="project-tags">
+                    <span>Brand Strategy</span>
+                    <span>Digital Marketing</span>
+                    <span>Customer Acquisition</span>
+                </div>
+            </article>
+
+            <article class="project-card fade-in">
+                <div class="project-top">
+                    <span class="project-category">Founders & Entrepreneurs</span>
+                    <span class="project-index">02</span>
+                </div>
+
+                <h3>Founders building something bigger.</h3>
+
+                <p>
+                    For entrepreneurs who need strategic direction, stronger
+                    positioning, marketing systems and practical technology
+                    to turn ideas into scalable businesses.
+                </p>
+
+                <div class="project-tags">
+                    <span>Growth Systems</span>
+                    <span>Positioning</span>
+                    <span>AI & Automation</span>
+                </div>
+            </article>
+
+            <article class="project-card fade-in">
+                <div class="project-top">
+                    <span class="project-category">SaaS & Technology</span>
+                    <span class="project-index">03</span>
+                </div>
+
+                <h3>Technology companies scaling their reach.</h3>
+
+                <p>
+                    For SaaS and technology companies looking to improve
+                    discoverability, build authority, generate demand and
+                    create scalable digital growth strategies.
+                </p>
+
+                <div class="project-tags">
+                    <span>SEO & AI Visibility</span>
+                    <span>Demand Generation</span>
+                    <span>Growth Strategy</span>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- VENTURES -->
+<section id="ventures">
+  <div class="container">
+
+    <div class="section-label">05 / Ventures & Entrepreneurship</div>
 
     <h2 class="section-heading">
-      Turning business challenges<br>
-      into <span class="blue">strategic opportunities.</span>
+      Building beyond<br>
+      <span class="blue">client work.</span>
     </h2>
 
     <p class="section-intro">
-      Combining strategy, creative execution and technology to help
-      businesses build visibility, strengthen trust and create
-      better pathways to growth.
+      I'm also building and developing businesses at the intersection
+      of marketing, technology, digital systems and entrepreneurship.
     </p>
 
-    <div class="services-grid">
+    <div class="ventures-grid">
 
-      <div class="service-card fade-in">
-        <div class="service-number">01 / STRATEGY</div>
-        <h3>Marketing & Brand Strategy</h3>
+      <div class="venture-card fade-in">
+        <div class="venture-role">Founder / Product</div>
+        <h3>PromptedMinds</h3>
         <p>
+          Building an AI-powered marketing platform designed to help
+          businesses and marketers simplify marketing workflows,
+          generate ideas and work more efficiently.
+        </p>
+        <div class="project-tags">
+          <span>AI</span>
+          <span>Marketing Technology</span>
+          <span>Product Development</span>
+        </div>
+      </div>
+
+      <div class="venture-card fade-in">
+        <div class="venture-role">Co-founder / Agency</div>
+        <h3>EFK Marketing Agency</h3>
+        <p>
+          Building a marketing agency focused on helping businesses
+          strengthen their brands, digital presence and growth through
+          strategic marketing and creative execution.
+        </p>
+        <div class="project-tags">
+          <span>Agency</span>
+          <span>Brand Strategy</span>
+          <span>Growth</span>
+        </div>
+      </div>
+
+      <div class="venture-card fade-in">
+        <div class="venture-role">Founder / Marketing</div>
+        <h3>EM Digital</h3>
+        <p>
+          A digital marketing venture focused on helping businesses
