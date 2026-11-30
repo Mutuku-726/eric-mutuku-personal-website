@@ -328,7 +328,8 @@ nav {
   border-top: 1px solid var(--border);
   padding-top: 28px;
 }
-  .hero-meta div {
+
+.hero-meta div {
   color: var(--muted);
   font-size: 13px;
 }
@@ -657,7 +658,341 @@ nav {
 
 footer {
   border-top: 1px solid var(--border);
+  padding: 30px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 900px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ventures-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .approach-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 650px) {
+  section {
+    padding: 75px 0;
+  }
+
+  .nav-inner {
+    min-height: 68px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    background: #0b1220;
+    padding: 25px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    display: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links .btn {
+    width: 100%;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 150px;
+    padding-bottom: 70px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 13vw, 4.5rem);
+    letter-spacing: -2px;
+  }
+
+  .hero-meta {
+    gap: 22px;
+    margin-top: 50px;
+  }
+
+  .services-grid,
+  .portfolio-grid,
+  .ventures-grid,
+  .approach-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    padding: 25px;
+  }
+
+  .project-card h3 {
+    font-size: 24px;
+  }
+
+  .contact-box {
+    padding: 28px 20px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#home" class="logo">ERIC <span>MUTUKU.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">What I Do</a></li>
+      <li><a href="#approach">My Approach</a></li>
+      <li><a href="#work">Selected Work</a></li>
+      <li><a href="#ventures">Ventures</a></li>
+      <li><a href="#contact" class="btn btn-outline">Let's Connect ↗</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-content fade-in">
+
+    <div class="hero-tag">
+      <span>●</span>
+      Digital Marketer in Nairobi, Kenya · Marketing Systems · AI
+    </div>
+
+    <h1>
+      Building brands,<br>
+      growth systems &<br>
+      <span>intelligent solutions.</span>
+    </h1>
+
+    <p class="hero-description">
+      I'm Eric Mutuku, a digital marketing strategist in Nairobi, Kenya.
+      I work at the intersection of marketing strategy, digital visibility
+      and AI—helping businesses turn attention into trust, opportunities
+      and meaningful growth.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#work" class="btn btn-primary">Explore My Work ↗</a>
+      <a href="#contact" class="btn btn-outline">Let's Discuss Your Growth</a>
+    </div>
+
+    <div class="hero-meta">
+      <div>
+        <strong>Marketing Strategy</strong>
+        Growth & positioning
+      </div>
+      <div>
+        <strong>Digital Visibility</strong>
+        Content & SEO
+      </div>
+      <div>
+        <strong>Intelligent Systems</strong>
+        AI & automation
+      </div>
+      <div>
+        <strong>Based in Nairobi, Kenya 🇰🇪</strong>
+        Working with ambitious businesses
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">01 / About</div>
+
+    <div class="about-grid">
+      <div class="fade-in">
+        <h2 class="section-heading">
+          Marketing is more than visibility.<br>
+          <span class="blue">It's a growth system.</span>
+        </h2>
+
+        <!--
+          ADD YOUR PHOTO HERE (builds trust and helps Google understand who you are).
+          1. Upload a photo named eric-mutuku.jpg to the same folder as index.html
+          2. Remove the comment markers around the line below
+          <img src="/eric-mutuku.jpg" alt="Eric Mutuku, digital marketing strategist in Nairobi, Kenya" width="360" height="450" loading="lazy" style="border-radius:16px;margin-bottom:28px;max-width:100%;height:auto;">
+        -->
+
+        <div class="about-text">
+          <p>
+            I'm Eric Mutuku, a digital growth strategist, marketer and
+            entrepreneur based in Nairobi, Kenya, focused on helping brands build stronger digital
+            foundations and create smarter ways to attract and engage customers.
           </p>
+
+          <p>
+            My work combines brand positioning, content strategy, digital
+            marketing, search visibility and emerging AI technologies.
+            I believe businesses shouldn't just be visible online—they
+            should be positioned to turn that visibility into real
+            opportunities.
+          </p>
+
+          <p>
+            Alongside client work, I'm building businesses and exploring
+            how intelligent technology can help marketers and businesses
+            operate with greater clarity, efficiency and leverage.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-box fade-in">
+        <h3>Areas of Focus</h3>
+
+        <ul>
+          <li>↗ Strategic brand positioning</li>
+          <li>↗ Digital marketing & growth</li>
+          <li>↗ Content strategy & execution</li>
+          <li>↗ SEO & search visibility</li>
+          <li>↗ AI marketing & automation</li>
+          <li>↗ Customer acquisition systems</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">02 / What I Do</div>
+
+    <h2 class="section-heading">
+      Turning business challenges<br>
+      into <span class="blue">strategic opportunities.</span>
+    </h2>
+
+    <p class="section-intro">
+      Combining strategy, creative execution and technology to help
+      businesses build visibility, strengthen trust and create
+      better pathways to growth.
+    </p>
+
+    <div class="services-grid">
+
+      <div class="service-card fade-in">
+        <div class="service-number">01 / STRATEGY</div>
+        <h3>Marketing & Brand Strategy</h3>
+        <p>
+          Positioning, messaging, brand direction and strategic marketing
+          planning designed to give businesses clarity and differentiation.
+        </p>
+        <div class="service-tags">
+          <span class="tag">Positioning</span>
+          <span class="tag">Brand Strategy</span>
+          <span class="tag">Growth Planning</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-number">02 / CONTENT</div>
+        <h3>Content & Creative Strategy</h3>
+        <p>
+          Developing content that educates, builds trust, communicates value
+          and gives audiences a meaningful reason to take action.
+        </p>
+        <div class="service-tags">
+          <span class="tag">Social Media</span>
+          <span class="tag">Content Strategy</span>
+          <span class="tag">Creative</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-number">03 / VISIBILITY</div>
+        <h3>SEO & Digital Visibility</h3>
+        <p>
+          Helping brands become easier to discover through search,
+          useful content, digital optimisation and stronger online presence.
+        </p>
+        <div class="service-tags">
+          <span class="tag">SEO</span>
+          <span class="tag">Search</span>
+          <span class="tag">Digital Presence</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-number">04 / TECHNOLOGY</div>
+        <h3>AI & Marketing Automation</h3>
+        <p>
+          Exploring and implementing intelligent workflows that reduce
+          repetitive work, improve efficiency and create new capabilities.
+        </p>
+        <div class="service-tags">
+          <span class="tag">AI</span>
+          <span class="tag">Automation</span>
+          <span class="tag">Workflows</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-number">05 / GROWTH</div>
+        <h3>Customer Acquisition Systems</h3>
+        <p>
+          Connecting content, digital touchpoints, lead capture and
+          communication into a more intentional customer journey.
+        </p>
         <div class="service-tags">
           <span class="tag">Lead Generation</span>
           <span class="tag">Funnels</span>
@@ -988,3 +1323,334 @@ footer {
         <h3>EM Digital</h3>
         <p>
           A digital marketing venture focused on helping businesses
+          improve their online presence through content, branding,
+          social media, SEO and digital marketing solutions.
+        </p>
+        <div class="project-tags">
+          <span>Digital Marketing</span>
+          <span>SEO</span>
+          <span>Social Media</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach" id="approach">
+  <div class="container">
+
+    <div class="section-label">06 / My Approach</div>
+
+    <h2 class="section-heading">
+      From discovery to<br>
+      <span class="blue">meaningful growth.</span>
+    </h2>
+
+    <p class="section-intro">
+      I believe effective marketing requires more than isolated tactics.
+      It requires a connected process that aligns positioning,
+      visibility, trust and conversion.
+    </p>
+
+    <div class="approach-grid">
+
+      <div class="approach-card fade-in">
+        <span>01 / DISCOVER</span>
+        <h3>Understand</h3>
+        <p>
+          Understand the business, audience, market, positioning
+          and opportunities before deciding what to execute.
+        </p>
+      </div>
+
+      <div class="approach-card fade-in">
+        <span>02 / STRATEGISE</span>
+        <h3>Build Clarity</h3>
+        <p>
+          Develop a focused direction, message, content strategy
+          and digital growth plan.
+        </p>
+      </div>
+
+      <div class="approach-card fade-in">
+        <span>03 / EXECUTE</span>
+        <h3>Create & Deploy</h3>
+        <p>
+          Turn strategy into campaigns, content, digital experiences
+          and marketing systems.
+        </p>
+      </div>
+
+      <div class="approach-card fade-in">
+        <span>04 / OPTIMISE</span>
+        <h3>Improve</h3>
+        <p>
+          Learn from performance, identify opportunities and
+          continuously improve the marketing system.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL GROWTH AUDIT -->
+<section id="audit">
+  <div class="container fade-in">
+
+    <div class="section-label">Growth Opportunity</div>
+
+    <h2 class="section-heading">
+      Your next stage of growth<br>
+      starts with <span class="blue">clarity.</span>
+    </h2>
+
+    <p class="section-intro">
+      Not sure what's holding your business back?
+      Let's identify the gaps in your digital presence,
+      marketing strategy and customer acquisition journey
+      —and uncover opportunities for growth.
+    </p>
+
+    <div class="contact-box">
+
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-size:25px;">
+        The Digital Growth Audit
+      </h3>
+
+      <p style="color:var(--muted);margin-top:10px;">
+        A strategic review of your business across the areas
+        that influence visibility, trust and customer growth.
+      </p>
+
+      <p class="audit-outcome">
+        <strong>What you'll walk away with:</strong>
+        the growth gaps holding your brand back, the opportunities worth
+        prioritising, and clear next steps instead of disconnected tactics.
+      </p>
+
+      <div class="services-grid" style="margin-top:30px;">
+
+        <div class="service-card">
+          <h3>Brand Positioning</h3>
+          <p>
+            Is your business clearly communicating its value
+            and standing out from competitors?
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Digital Visibility</h3>
+          <p>
+            Can potential customers discover your business
+            through search and digital platforms?
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Content & Trust</h3>
+          <p>
+            Is your content building credibility and giving
+            customers a reason to choose you?
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Customer Acquisition</h3>
+          <p>
+            Are your digital channels creating clear pathways
+            from attention to enquiries and sales?
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Growth Opportunities</h3>
+          <p>
+            Where could strategy, marketing or technology
+            create better business outcomes?
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Actionable Direction</h3>
+          <p>
+            Get clarity on what to prioritise instead of
+            spending money on disconnected marketing tactics.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="contact-buttons">
+
+        <a
+          href="https://wa.me/254114726373?text=Hi%20Eric%2C%20I%27d%20like%20to%20request%20a%20Digital%20Growth%20Audit%20for%20my%20business."
+          class="btn btn-primary"
+          data-track="growth_audit_whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Request Your Growth Audit ↗
+        </a>
+
+        <a href="#contact" class="btn btn-outline" data-track="discuss_business">
+          Discuss Your Business
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+
+    <div class="section-label">Common Questions</div>
+
+    <h2 class="section-heading">
+      Questions businesses<br>
+      <span class="blue">ask before starting.</span>
+    </h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item fade-in">
+        <h3>What does a digital marketing strategist in Nairobi do?</h3>
+        <p>
+          A digital marketing strategist plans how a business gets found,
+          trusted and chosen online. I combine brand positioning, content,
+          SEO, Meta and Google advertising and AI-assisted workflows to help
+          Kenyan businesses turn visibility into enquiries and sales.
+        </p>
+      </div>
+
+      <div class="faq-item fade-in">
+        <h3>What is the Digital Growth Audit?</h3>
+        <p>
+          The Digital Growth Audit is a strategic review of your brand
+          positioning, digital visibility, content and trust, and customer
+          acquisition. It ends with clear priorities and next steps. You can
+          request one through WhatsApp.
+        </p>
+      </div>
+
+      <div class="faq-item fade-in">
+        <h3>Who do you work with?</h3>
+        <p>
+          I work with established businesses, founders and entrepreneurs,
+          and SaaS and technology companies. My client work spans beauty and
+          skincare, automotive, fashion, property and retail in Kenya.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container fade-in">
+
+    <div class="section-label">07 / Let's Connect</div>
+
+    <h2 class="section-heading">
+      Let's build something<br>
+      <span class="blue">meaningful.</span>
+    </h2>
+
+    <p class="section-intro">
+      Whether you're building a brand, growing a business, exploring
+      intelligent marketing solutions or looking for a strategic
+      marketing partner, let's start a conversation.
+    </p>
+
+    <div class="contact-box">
+
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-size:25px;">
+        Have a growth challenge?
+      </h3>
+
+      <p style="color:var(--muted);margin-top:10px;">
+        Let's discuss the opportunity and explore what we can build.
+      </p>
+
+      <div class="contact-buttons">
+        <a href="mailto:erickmutuku726@gmail.com" class="btn btn-primary">
+          Send an Email ↗
+        </a>
+
+        <a href="https://wa.me/254114726373" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+          Connect on WhatsApp ↗
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      © <span id="year"></span> Eric Mutuku. Digital marketing strategist, Nairobi, Kenya.
+    </div>
+
+    <div class="footer-links">
+      <a href="#home">Back to top ↑</a>
+      <a href="#work">Portfolio</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.instagram.com/themutukueric" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <!-- Add more profile links here, e.g. LinkedIn, TikTok, EFK Marketing Agency -->
+    </div>
+  </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+  navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    navLinks.classList.remove("active");
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".fade-in").forEach(function(element) {
+  observer.observe(element);
+});
+</script>
+<!-- Google Analytics Event Tracking -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('[data-track]').forEach(function(element) {
+        element.addEventListener('click', function() {
+            gtag('event', 'conversion_click', {
+                event_category: 'lead_generation',
+                event_label: element.getAttribute('data-track'),
+                button_text: element.innerText.trim()
+            });
+        });
+    });
+});
+</script>
+</body>
+</html>
