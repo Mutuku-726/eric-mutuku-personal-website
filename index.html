@@ -783,6 +783,75 @@ footer {
     flex-direction: column;
   }
 }
+  /* DIGITAL GROWTH AUDIT ENQUIRY FORM */
+.audit-form {
+    margin-top: 30px;
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.audit-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.audit-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.audit-form-field.full {
+    grid-column: 1 / -1;
+}
+
+.audit-form-field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.audit-form-field input,
+.audit-form-field select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+.audit-form-field input:focus,
+.audit-form-field select:focus {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.audit-form-submit {
+    margin-top: 20px;
+}
+
+.audit-form-message {
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .audit-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .audit-form-field.full {
+        grid-column: auto;
+    }
+
+    .audit-form {
+        padding: 20px;
+    }
+} 
 </style>
 </head>
 
@@ -1598,7 +1667,88 @@ src="/BETTER.png"
         <a href="#contact" class="btn btn-outline" data-track="discuss_business">
           Discuss Your Business
         </a>
+<!-- GROWTH AUDIT ENQUIRY FORM -->
+<div class="audit-form" id="audit-enquiry">
+    <h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;">
+        Tell me about your business
+    </h3>
 
+    <p style="color:var(--muted);margin:8px 0 22px;">
+        Share a few details so I can understand your business and its growth needs.
+    </p>
+
+    <form id="auditLeadForm">
+      <div style="position:absolute;left:-9999px;" aria-hidden="true">
+    <label for="website_check">Leave this field empty</label>
+    <input type="text" id="website_check" name="website_check" tabindex="-1" autocomplete="off">
+</div>
+        <div class="audit-form-grid">
+
+            <div class="audit-form-field">
+                <label for="business_name">Business name *</label>
+                <input type="text" id="business_name" name="business_name"
+                    maxlength="150" required>
+            </div>
+
+            <div class="audit-form-field">
+                <label for="industry">Industry *</label>
+                <select id="industry" name="industry" required>
+                    <option value="">Select your industry</option>
+                    <option>Retail</option>
+                    <option>Real Estate</option>
+                    <option>Hospitality</option>
+                    <option>Beauty & Wellness</option>
+                    <option>Professional Services</option>
+                    <option>Technology / SaaS</option>
+                    <option>Manufacturing</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="audit-form-field full">
+                <label for="website_social_link">Website or social media link (optional)</label>
+                <input type="url" id="website_social_link"
+                    name="website_social_link"
+                    placeholder="https://">
+            </div>
+
+            <div class="audit-form-field full">
+                <label for="marketing_challenge">What's your main marketing challenge? *</label>
+                <select id="marketing_challenge" name="marketing_challenge" required>
+                    <option value="">Select your main challenge</option>
+                    <option>Getting more qualified leads</option>
+                    <option>Low online visibility</option>
+                    <option>Poor sales conversions</option>
+                    <option>Brand positioning</option>
+                    <option>Inconsistent content</option>
+                    <option>Need a clear marketing strategy</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="audit-form-field">
+                <label for="contact_name">Your name *</label>
+                <input type="text" id="contact_name" name="contact_name"
+                    maxlength="100" required>
+            </div>
+
+            <div class="audit-form-field">
+                <label for="whatsapp_number">WhatsApp number *</label>
+                <input type="tel" id="whatsapp_number" name="whatsapp_number"
+                    placeholder="+254..." maxlength="25" required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary audit-form-submit"
+            id="auditSubmitButton">
+            Submit Enquiry →
+        </button>
+
+        <p class="audit-form-message" id="auditFormMessage"
+            role="status" aria-live="polite"></p>
+    </form>
+</div>
       </div>
 
     </div>
@@ -1752,5 +1902,100 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+<!-- SUPABASE CLIENT -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const SUPABASE_URL = "https://mgwcooishnhbfitugdj.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_5h4E6m1FmiAoyaYdp_QZcQ_hKeQf08b";
+
+    const supabase = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    const form = document.getElementById("auditLeadForm");
+    const button = document.getElementById("auditSubmitButton");
+    const message = document.getElementById("auditFormMessage");
+
+    if (!form || !button || !message) return;
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (!form.reportValidity()) return;
+
+        // Honeypot spam check
+        if (document.getElementById("website_check").value.trim() !== "") {
+            message.textContent = "Unable to process this submission.";
+            return;
+        }
+
+        const formData = new FormData(form);
+
+        const lead = {
+            business_name: formData.get("business_name").trim(),
+            website_social_link: formData.get("website_social_link").trim() || null,
+            industry: formData.get("industry"),
+            marketing_challenge: formData.get("marketing_challenge"),
+            contact_name: formData.get("contact_name").trim(),
+            whatsapp_number: formData.get("whatsapp_number").trim(),
+            source: "website"
+        };
+
+        button.disabled = true;
+        button.textContent = "Submitting...";
+        message.textContent = "Please wait while your enquiry is submitted.";
+
+        try {
+            const { error } = await supabase
+                .from("growth_audit_leads")
+                .insert([lead]);
+
+            if (error) throw error;
+
+            message.textContent =
+                "Your enquiry has been received successfully. You can now continue on WhatsApp.";
+
+            message.style.color = "var(--blue)";
+
+            const whatsappMessage =
+                "Hi Eric, I have submitted a business growth enquiry through your website. My business is " +
+                lead.business_name + ". I'd like to discuss the next steps.";
+
+            const whatsappLink =
+                "https://wa.me/254114726373?text=" +
+                encodeURIComponent(whatsappMessage);
+
+            const link = document.createElement("a");
+            link.href = whatsappLink;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Continue on WhatsApp →";
+            link.className = "btn btn-outline";
+            link.style.display = "inline-block";
+            link.style.marginTop = "12px";
+
+            message.appendChild(document.createElement("br"));
+            message.appendChild(link);
+
+            form.reset();
+
+        } catch (error) {
+            console.error("Enquiry submission error:", error);
+
+            message.textContent =
+                "We couldn't submit your enquiry. Please try again or contact us on WhatsApp.";
+
+            message.style.color = "#dc5555";
+        } finally {
+            button.disabled = false;
+            button.textContent = "Submit Enquiry →";
+        }
+    });
+});
+</script>
+  
 </body>
 </html>
