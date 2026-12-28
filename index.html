@@ -831,7 +831,48 @@ footer {
 }
 
 .audit-form-submit {
-    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 230px;
+    min-height: 54px;
+    margin-top: 22px;
+    padding: 14px 20px;
+    border-radius: 9px;
+    background: var(--blue);
+    color: #ffffff;
+    border: 1px solid var(--blue);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    box-shadow: none;
+    transform: none;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.audit-form-submit:hover {
+    background: #3275e8;
+    border-color: #3275e8;
+    transform: none;
+}
+
+.audit-form-submit:focus-visible {
+    outline: 2px solid var(--blue2);
+    outline-offset: 3px;
+}
+
+.audit-form-submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+@media (max-width: 600px) {
+    .audit-form-submit {
+        width: 100%;
+        min-height: 54px;
+    }
 }
 
 .audit-form-message {
