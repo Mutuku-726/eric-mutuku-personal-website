@@ -655,7 +655,34 @@ nav {
   flex-wrap: wrap;
   margin-top: 30px;
 }
+/* DIGITAL GROWTH AUDIT - CLEAN LAYOUT */
 
+#audit .contact-box {
+    margin-top: 28px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+#audit .contact-buttons {
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+    #audit .contact-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    #audit .contact-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
 footer {
   border-top: 1px solid var(--border);
   padding: 30px 0;
@@ -1728,13 +1755,14 @@ src="/hajash-naturals-logo.png"
         </div>
 
       </div>
-      <div style="margin:24px 0 18px;padding:18px 20px;background:rgba(72,140,255,0.08);border:1px solid rgba(72,140,255,0.25);border-radius:12px;">
+      <div style="margin:24px 0 18px;padding:0;background:transparent;border:none;border-radius:0;">
   <p style="margin:0 0 6px;color:var(--muted);font-size:14px;">Professional Business Growth Audit</p>
   <h3 style="margin:0;font-size:28px;">KES 3,000</h3>
 <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">
   A focused assessment with clear recommendations and practical next steps.<br>
   <strong>Delivery:</strong> Within 2–3 business days after payment and receipt of business information.
 </p>
+       </div>
 
       <div class="contact-buttons">
 
@@ -1751,6 +1779,7 @@ src="/hajash-naturals-logo.png"
         <a href="#contact" class="btn btn-outline" data-track="discuss_business">
           Discuss Your Business
         </a>
+       </div>
 <!-- GROWTH AUDIT ENQUIRY FORM -->
 <div class="audit-form" id="audit-enquiry">
     <h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;">
@@ -1833,7 +1862,6 @@ src="/hajash-naturals-logo.png"
             role="status" aria-live="polite"></p>
     </form>
 </div>
-      </div>
 
     </div>
   </div>
